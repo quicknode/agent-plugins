@@ -9,7 +9,7 @@ Default to minimal starters. A minimal starter has one working entry point, envi
 - Add `.env.example`; never include real secrets.
 - Keep generated code focused on the requested workflow.
 - Offer a full template only when the user asks for UI polish, tests, deployment, authentication, database setup, or multiple pages/services.
-- If the user has no RPC provider yet and does not want to sign up for one, offer Quicknode's x402 or MPP access: wallet-paid, keyless access with no dashboard account, including a free monthly credit pool — see [agent-access-and-automation.md](agent-access-and-automation.md#x402-and-mpp). That's a different client setup (the `mppx`/x402 SDK instead of a plain HTTP `RPC_URL`), so confirm the user wants that path before building the starter around it.
+- If the user has no RPC provider yet and does not want to sign up for one, offer Quicknode's x402 or MPP access: wallet-paid, keyless access with no dashboard account. See [agent-payments-reference.md](quicknode/agent-payments-reference.md). That's a different client setup (the `mppx`/x402 SDK instead of a plain HTTP `RPC_URL`), so confirm the user wants that path before building the starter around it.
 
 ## EVM TypeScript script
 

@@ -1,0 +1,47 @@
+# MCP, CLI, And SDK
+
+Three ways to use the same Quicknode account. Each one describes itself, so read the tool, not a copy of its reference.
+
+| Situation | Use | Source of truth |
+|---|---|---|
+| An assistant reads chain data or manages resources | **MCP** | The connected tool list and descriptions |
+| Terminal work, scripts, and CI | **CLI** (`qn`) | `qn agent context`, then `qn <command> --help` |
+| Application code (TypeScript, Python, Rust, Ruby) | **SDK** | Types in the installed package, and the docs |
+| Versioned infrastructure | Terraform or OpenTofu | https://www.quicknode.com/docs/terraform.md |
+
+## MCP
+
+Server: `https://mcp.quicknode.com/mcp`. Setup and roles: https://www.quicknode.com/docs/build-with-ai/quicknode-mcp.md
+
+It covers live RPC reads (`call-rpc`), endpoints, security, usage, billing, Streams, Webhooks, Key-Value Store, SQL Explorer, and migration from another provider.
+
+- `call-rpc` is read-only and needs Tooling Access. An admin enables it one time for the account. It does not work for transactions.
+- To move a project from another provider, call `get-migration-runbook` first and follow it.
+- Choose the Viewer role for inspection. Use Admin only when the user wants changes.
+- If a tool is missing, the client can have an old tool list. Reconnect before you say that a feature does not exist.
+
+## CLI
+
+Install and examples: https://www.quicknode.com/docs/cli.md
+
+Run `qn agent context` first. It needs no login. It prints the guide for the installed version: auth, output formats, exit codes, confirmation rules, and all commands.
+
+- Pass `-o json` in scripts.
+- Destructive commands need `--yes` when there is no terminal. Without it they stop and change nothing.
+- `qn endpoint show` and `qn endpoint urls` print secrets. Do not put their output in chat or logs.
+- `qn sql query` costs credits on each run.
+
+## SDK
+
+Quickstart and examples: https://www.quicknode.com/docs/sdk/llms.txt
+
+```typescript
+import { QuicknodeSdk } from "@quicknode/sdk";
+
+const qn = QuicknodeSdk.fromEnv(); // reads QN_SDK__API_KEY
+const { data } = await qn.admin.getEndpoints({ limit: 20 });
+```
+
+- The SDK manages Quicknode products and can make simple RPC calls. Use `viem` or `@solana/kit` for contracts, wallets, and transactions.
+- Use it on a server only. The API key must not reach a browser.
+- Method and field names differ between languages. Read the types of the installed version.

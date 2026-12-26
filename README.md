@@ -32,11 +32,9 @@ For ChatGPT, use the existing listing on its marketplace.
 
 ## Content rules
 
-Plugin skills and references in this repo should stay stable, useful, and self-contained:
+The skill explains concepts, product choices, and common mistakes. The [Quicknode docs](https://www.quicknode.com/docs/llms.txt) are the source of truth for facts, such as fields, schemas, prices, and limits. The skill links to them and does not copy them.
 
-- Stable concepts, product categories, capability names, and decision guidance belong in this repo so the plugin works without a network round-trip.
-- Perishable facts — plan tiers, pricing, rate-limit numbers, RPC method tables, schemas — are allowed when the repo needs to be self-sufficient for a product, but every such table must carry a dated snapshot note (e.g. "As of 2026-02-02.") and a link to the live docs (https://www.quicknode.com/docs/) so a reader knows it can drift and where to check.
-- Keep dated content current using `plugins/build-web3/skills/build-web3/PRODUCT_CATALOG.md`'s sync runbook — it's the maintenance source of truth for which product references exist, where they live, and how to refresh them.
+See [CLAUDE.md](CLAUDE.md) for the full rules and the release check.
 
 ## License
 

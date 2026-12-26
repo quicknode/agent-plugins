@@ -44,4 +44,4 @@ Quicknode exposes all of the above per endpoint: additional auth tokens, JWT, re
 
 When the user has the Quicknode MCP connected, offer to apply the hardening recipe for them — but only change security or rate-limit configuration after explicit confirmation, and summarize exactly what will change first. Prefer viewer-scoped access for inspection; admin scope only when the user asks for changes.
 
-For current feature details and setup walkthroughs, use the official docs (https://www.quicknode.com/docs/) and the local Quicknode product references rather than restating perishable implementation details here.
+For current feature details and setup walkthroughs, use [admin-api-reference.md](quicknode/admin-api-reference.md) and the official docs it links.
