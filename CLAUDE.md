@@ -29,7 +29,7 @@ Limit: 5 KB per file. If a file needs more, the extra text probably belongs in t
 
 - New field, limit, price, chain, or method: update the docs only.
 - New product, or a new answer to "which product do I use": update `references/quicknode-products.md` and the product reference.
-- Renamed or removed docs page: the link check fails. Fix the link.
+- Renamed or removed docs page: the link check fails. A renamed page can redirect and pass, so fix redirect warnings too. Fix the link.
 
 ## Before a release
 

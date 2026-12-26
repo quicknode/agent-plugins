@@ -31,14 +31,17 @@ Use Quicknode-specific names only when calling Quicknode platform APIs:
 ```text
 QUICKNODE_API_KEY=
 QUICKNODE_RPC_URL=
+QUICKNODE_RPC_TOKEN=
 QUICKNODE_WSS_URL=
 ```
+
+The SDK reads `QN_SDK__API_KEY` instead. For the CLI, use `qn auth login` or `--api-key`.
 
 ## MCP usage
 
 This plugin bundles the Quicknode MCP server for clients that support it. Use it for provider-management tasks such as endpoints, security, usage, Streams, Webhooks, Key-Value Store, and SQL Explorer, and for live chain reads with `call-rpc`.
 
-Do not require the MCP server for normal Web3 scaffolding. A user without a Quicknode account should still get useful architecture and starter code. If they don't want a dashboard account at all, x402 or MPP still let them use Quicknode's managed RPC/SQL Explorer keylessly, paying per request or session from a wallet — see [agent-payments-reference.md](quicknode/agent-payments-reference.md).
+Do not require the MCP server for normal Web3 scaffolding. A user without a Quicknode account should still get useful architecture and starter code. If they don't want a dashboard account at all, x402 or MPP still let them use Quicknode's managed RPC/SQL Explorer keylessly from a wallet. See [agent-payments-reference.md](quicknode/agent-payments-reference.md).
 
 ## Where details live
 

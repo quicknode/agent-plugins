@@ -36,9 +36,11 @@ Your app then adds an address with `PATCH /kv/rest/v1/lists/watchlist`, and the 
 
 ## Easy to get wrong
 
-- All `qnLib` calls are async. Declare `async function main` and use `await`.
+- All `qnLib` calls are async. Declare `async function main` and use `await`. Without `await`, a result is an empty object, not an error.
+- A list name that does not exist gives no error. Every check returns `false`, so the filter matches nothing. Test with one item that you know is in the list.
+- A single value is called a "set" in the CLI (`qn kv set`) and MCP (`create-kv-set`). In filters, use the `Value` helpers.
 - Check many items with one `qnContainsListItems` call. Do not call `qnContainsListItem` in a loop.
 - Write helpers in a filter return `"OK"` even when nothing changed. Read the value back if it matters.
 - Key style differs. Filter helpers use `add_items` and `remove_items`. REST uses `addItems` and `removeItems`. The wrong style is ignored without an error.
 - REST responses put the payload under `data`.
-- Matching is exact text. Store EVM addresses in lowercase and compare in lowercase.
+- Matching is exact text. Store EVM addresses in lowercase and compare in lowercase. Never change the case of Solana addresses.

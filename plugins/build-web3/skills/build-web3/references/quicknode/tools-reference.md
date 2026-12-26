@@ -15,7 +15,8 @@ Server: `https://mcp.quicknode.com/mcp`. Setup and roles: https://www.quicknode.
 
 It covers live RPC reads (`call-rpc`), endpoints, security, usage, billing, Streams, Webhooks, Key-Value Store, SQL Explorer, and migration from another provider.
 
-- `call-rpc` is read-only and needs Tooling Access. An admin enables it one time for the account. It does not work for transactions.
+- `call-rpc` is read-only and needs Tooling Access. An admin enables it one time for the account. It does not work for transactions. It allows selected methods only, and no add-on methods such as DAS or Blockbook. An error there does not mean that the chain lacks the method.
+- `disable-tooling-access` stops RPC calls in MCP, the CLI, and the SDK for the whole account. Confirm with the user first.
 - To move a project from another provider, call `get-migration-runbook` first and follow it.
 - Choose the Viewer role for inspection. Use Admin only when the user wants changes.
 - If a tool is missing, the client can have an old tool list. Reconnect before you say that a feature does not exist.
@@ -28,7 +29,8 @@ Run `qn agent context` first. It needs no login. It prints the guide for the ins
 
 - Pass `-o json` in scripts.
 - Destructive commands need `--yes` when there is no terminal. Without it they stop and change nothing.
-- `qn endpoint show` and `qn endpoint urls` print secrets. Do not put their output in chat or logs.
+- Create and activate commands run at once and can cost money. Get approval first.
+- Many reads return secrets: `qn endpoint list`, `show`, and `urls`, the SDK `getEndpoints`, and the MCP tools for endpoints, Streams, and Webhooks. Select only the fields that you need. Do not put full output in chat or logs.
 - `qn sql query` costs credits on each run.
 
 ## SDK

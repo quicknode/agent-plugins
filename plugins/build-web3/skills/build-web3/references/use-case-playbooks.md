@@ -1,98 +1,92 @@
 # Use-Case Playbooks
 
-Match the user's ask against these playbooks before designing from scratch. Each playbook states the lane, the moving parts, and the decisions that matter, so the build is right regardless of provider. Optional resources at the end of each entry point to existing guides and working sample apps — offer them, never require them.
+Match the request to a playbook before you design from scratch. The advice works with any provider. The links are optional.
 
-## Offering resources
+## Before you offer a sample app
 
-- The guidance in each playbook stands on its own; links are accelerators.
-- Working sample apps live in https://github.com/quiknode-labs/qn-guide-examples. Cloning one can be the fastest path, but present it as one option next to a generated minimal starter, and let the user choose.
-- Check what a sample app requires before suggesting it: some run with any `RPC_URL`, others depend on account-gated Quicknode products (Streams, SQL Explorer, add-ons). Say so up front, and never push an account on someone who does not have one — the generic starter always works.
+Repo: https://github.com/quiknode-labs/qn-guide-examples. Offer an app next to a generated starter, and let the user choose. Do not push an account on a user who does not have one.
 
-## Trading bot (DEX / Telegram)
+- **Read its README first.** Some apps are marked "Deprecated: reference only" and cannot run. Third-party APIs also change.
+- Tell the user what it needs: paid product, database, API keys, or mainnet funds. The starter needs only an RPC URL.
 
-EVM (often Base) or Solana. Parts: RPC access, a swap/quote source, wallet signing, and a command surface (CLI or Telegram).
-- Quote and route through a swap aggregator API; do not hand-roll routing.
-- Keep keys in env vars, add a dry-run mode, and require explicit confirmation per trade; cap size and slippage in config.
-- Poll for balances; use WebSocket subscriptions for fill/price triggers.
+## Trading bot
 
-Resources: [Base Telegram trading bot](https://github.com/quiknode-labs/qn-guide-examples/tree/main/base/telegram-trading-bot) (uses Quicknode products), [Base DEX aggregator](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/base-dex-aggregator).
+- Use a [Swap API](quicknode/swap-api-reference.md) for quotes and routes. Do not write your own routing.
+- Keep keys in env vars. Start in dry-run mode. Confirm each trade, or agree on limits for size, slippage, and loss.
+- Use a push source for signals. Poll only for balances.
+- A Telegram bot that holds user keys is a custodian. Prefer a link that opens the user's wallet.
 
-## Perps trading and market data (Hyperliquid)
+Resources: [Solana rules-based bot](https://github.com/quiknode-labs/qn-guide-examples/tree/main/solana/tokens-metis-bot) (dry-run by default; needs Swap API and a Tokens API key), [0x swaps on Base](https://www.quicknode.com/guides/quicknode-products/swap-api/efficient-token-swaps-with-smart-order-routing).
 
-HyperCore for orders/market data, HyperEVM for contracts — two separate surfaces; pick per feature.
-- Start read-only (positions, order book, fills); order placement only after explicit confirmation.
-- Use streaming (WebSocket/gRPC) for live data; REST for admin and polling.
-- Track TP/SL and liquidation levels client-side; exchanges do not warn you.
+## Perps and market data (Hyperliquid)
 
-Resources: [trading dashboard](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/hyperliquid-trading-dashboard), [portfolio tracker](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/hyperliquid-portfolio-tracker), [whale alert bot guide](https://www.quicknode.com/guides/hyperliquid/real-time-hyperliquid-whale-alert-bot).
+- Choose HyperCore or HyperEVM for each feature. See [Hyperliquid](quicknode/hypercore-hyperliquid-reference.md).
+- Start with positions, books, and fills. Add orders later.
+- Place stop-loss and take-profit as trigger orders on the exchange. A stop inside the bot fails when the bot stops.
+
+Resources: [trading dashboard](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/hyperliquid-trading-dashboard) (HyperCore gRPC, PostgreSQL), [portfolio tracker](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/hyperliquid-portfolio-tracker) (Hyperliquid endpoint, Supabase).
 
 ## Prediction markets
 
-A use case, not a chain: Polymarket runs on EVM (Polygon), Hyperliquid HIP-4 markets on Hyperliquid, Kalshi via DFlow on Solana.
-- Market data and order flow come from the venue's own API; RPC matters for on-chain settlement, allowances, and signing.
-- Model outcomes and payouts explicitly; venues differ on fees, resolution sources, and settlement timing.
-- For copy-trading, track the target wallet via events/WebSocket and add position caps before mirroring anything.
+- Polymarket is on Polygon, HIP-4 markets are on HyperCore, and Kalshi is on Solana through DFlow.
+- Check who can trade first. Venues block some regions, and Kalshi through DFlow needs identity checks.
+- Venues differ in fees, collateral, resolution source, and settlement time.
+- For copy trading, set position caps before the first copied order.
 
-Resources: [Polymarket copy trading bot](https://www.quicknode.com/guides/defi/polymarket-copy-trading-bot), [HIP-4 markets on Hyperliquid](https://www.quicknode.com/guides/hyperliquid/trade-hip-4-prediction-markets-on-hyperliquid), [Kalshi with DFlow on Solana](https://www.quicknode.com/guides/solana-development/3rd-party-integrations/kalshi-prediction-markets-with-dflow).
+Resources: [HIP-4 on Hyperliquid](https://www.quicknode.com/guides/hyperliquid/trade-hip-4-prediction-markets-on-hyperliquid), [Kalshi with DFlow](https://www.quicknode.com/guides/solana-development/3rd-party-integrations/kalshi-prediction-markets-with-dflow) (mainnet funds).
 
-## Portfolio, wallet, or whale tracker
+## Wallet, portfolio, or whale tracker
 
-Any chain. Parts: balance/transfer reads, token metadata, and — for alerts — an event pipeline.
-- Batch balance reads; per-token loops against RPC do not scale.
-- Real-time alerts need push (webhooks/streams/subscriptions), not polling.
-- Label known contracts and exchanges, or whale alerts are noise.
+- Use an index for history, not a loop over blocks. Use [Webhooks](quicknode/webhooks-reference.md) for new events, and [Key-Value Store](quicknode/kv-reference.md) for the watchlist.
+- Batch balance reads. One RPC call for each token does not scale.
+- Label exchanges and known contracts, or the alerts are noise.
 
-Resources: [Ethereum wallet explorer](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/ethereum-wallet-explorer), [wallet watchlist with Webhooks guide](https://www.quicknode.com/guides/quicknode-products/webhooks/build-a-live-wallet-watchlist) (Quicknode products).
+Resources: [EVM transfer history](https://www.quicknode.com/guides/ethereum-development/transactions/get-wallet-transfer-history-with-explorer-api) (paid plan), [live watchlist](https://www.quicknode.com/guides/quicknode-products/webhooks/build-a-live-wallet-watchlist), [HYPE whale alerts to Telegram](https://www.quicknode.com/guides/hyperliquid/real-time-hyperliquid-whale-alert-bot) (Streams).
 
-## DeFi monitor / liquidation tracker
+## DeFi position or liquidation monitor
 
-EVM. Parts: contract event ingestion, protocol state reads, alert destination.
-- Subscribe to protocol events rather than rescanning blocks; keep filters narrow at first.
-- Compute health factors from protocol math locally; verify against protocol view functions.
-- Plan a historical catch-up path — raw RPC log scans over long ranges are slow and expensive.
+- Events find positions, but they do not show all risk. Prices and interest change a health factor with no event from the user. Refresh open positions on a schedule too.
+- Read the health factor from the protocol's view function. Calculate it yourself only to model price moves.
 
-Resources: [Aave liquidation tracker](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/ethereum-aave-liquidation-tracker).
+Resources: [Aave V3 borrower health](https://www.quicknode.com/guides/quicknode-products/streams/monitor-aave-borrower-health), [Aave V4 position health](https://www.quicknode.com/guides/quicknode-products/webhooks/monitor-aave-v4-position-health), [Aave V3 liquidation tracker](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/ethereum-aave-liquidation-tracker) (Streams, Supabase).
 
 ## NFT mint or token launch
 
-EVM or Solana. Parts: contract/program, mint UI, metadata storage, post-mint reads.
-- Use audited standard implementations (OpenZeppelin, Metaplex); do not write token contracts from scratch.
-- Store metadata content-addressed (IPFS) so it survives your server.
-- Rehearse the full mint on testnet, including failure paths, before mainnet.
+- Use OpenZeppelin or Metaplex standards. Store metadata on [IPFS](quicknode/ipfs-reference.md).
+- Test the full mint on a testnet, with the failure cases.
 
-Resources: [EVM token factory](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/evm-token-factory).
+Resources: [EVM token factory](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/evm-token-factory) (deploy the contract first), [Metaplex Core Candy Machine](https://www.quicknode.com/guides/solana-development/nfts/metaplex-core-candy-machine).
 
-## Transaction reports and analytics
+## Reports and analytics
 
-Any chain. Parts: historical data source, transform layer, report/dashboard output.
-- Do not loop raw RPC over history; use indexed datasets, SQL-style analytics, or a historical data pipeline.
-- Scope every query by time, block range, account, or contract.
-- Decimals and token prices cause most wrong numbers — normalize early.
+- Use [SQL Explorer](quicknode/sql-explorer.md) for totals and rankings. Limit every query by time, block, or account.
+- Most wrong numbers come from decimals and prices. Normalize early.
 
-Resources: [Ethereum](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/ethereum-transaction-report-generator) / [Bitcoin](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/bitcoin-transaction-report-generator) report generators, [Hyperliquid analytics with SQL Explorer](https://www.quicknode.com/guides/quicknode-products/sql-explorer/build-a-hyperliquid-intelligence-bot) (Quicknode products).
+Resources: [Hyperliquid digest bot](https://www.quicknode.com/guides/quicknode-products/sql-explorer/build-a-hyperliquid-intelligence-bot) (paid plan), [Bitcoin wallet report](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/bitcoin-transaction-report-generator) (paid Blockbook).
 
-## AI agent with on-chain payments
+## Agent that pays, or an API that charges
 
-The agent pays per request (x402-style) or holds a wallet-funded subscription instead of a dashboard API key.
-- Give the agent a hard budget and per-action confirmation rules before any spending path.
-- Prefer pay-per-request for stateless calls; provision durable resources only when the agent truly needs them.
-- Log every paid call; spending without an audit trail is a bug.
+- Read [Agent Payments](quicknode/agent-payments-reference.md) to choose the payment type and the spending limits.
 
-Resources: [x402 sample](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/coinbase-x402), [x402 payments guide](https://www.quicknode.com/guides/agentic-payments/access-quicknode-endpoints-with-x402-payments), [EVM](https://github.com/quiknode-labs/qn-guide-examples/tree/main/AI/evm-mcp-server) / [Solana](https://github.com/quiknode-labs/qn-guide-examples/tree/main/AI/solana-mcp) MCP servers.
+Resources: agent pays: [x402 guide](https://www.quicknode.com/guides/agentic-payments/access-quicknode-endpoints-with-x402-payments) and [scripts](https://github.com/quiknode-labs/qn-x402-examples). App charges: [x402 paywall](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/coinbase-x402) (no Quicknode account).
 
-## Swap or DEX app
+## Payments and checkout
 
-EVM or Solana. Parts: quote source, token metadata, allowance handling, transaction submission.
-- Always show the quote (rate, impact, fees) before requesting a signature.
-- Handle allowances explicitly; prefer exact approvals over infinite ones.
-- Never auto-submit; simulate first when the chain supports it.
+- Match a payment to an order with a unique reference, not only the amount. Check the token address, amount, and recipient on the server.
+- Deliver goods only after finality. Handle the same event twice safely.
 
-Resources: [Base DEX aggregator](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/base-dex-aggregator).
+Resources: [Solana Pay](https://www.quicknode.com/guides/solana-development/payments/add-solana-pay-to-your-web-app) (older packages), [recurring USDC on Solana](https://www.quicknode.com/guides/solana-development/payments/solana-subscriptions-for-recurring-payments) (devnet).
 
-## When nothing matches
+## Swap app
 
-Fetch the live guide indexes and route to the closest current guide instead of guessing: https://www.quicknode.com/docs/llms.txt, https://www.quicknode.com/guides/llms.txt, and https://www.quicknode.com/llms.txt. If a link above 404s, re-find it there rather than dropping the recommendation.
+Follow the flow in [Swap API](quicknode/swap-api-reference.md): quote, exact approval, simulate, sign.
+
+Resource: [Titan swap UI](https://github.com/quiknode-labs/qn-guide-examples/tree/main/solana/titan-swap) (Solana mainnet, Swap API).
+
+## Nothing matches
+
+Search https://www.quicknode.com/guides/llms.txt and https://www.quicknode.com/sample-app-library/llms.txt.
 
 ## Out of scope
 
-Do not build front-running, sandwich, or token-sniping bots, or anything designed to exploit other users' pending transactions. Standard trading, copy-trading, and alerting bots are fine.
+Do not build front-running, sandwich, or token-sniping bots, or tools that exploit other users' pending transactions. Normal trading, copy-trading, and alert bots are fine.

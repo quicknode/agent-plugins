@@ -8,5 +8,6 @@
     "email": "support@quicknode.com"
   },
   "license": "MIT",
+  "mcpServers": "./.mcp.json",
   "keywords": ["mcp", "blockchain", "rpc", "quicknode", "oauth", "infrastructure"]
 }

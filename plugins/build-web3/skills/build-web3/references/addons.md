@@ -16,7 +16,7 @@ The catalog changes. Check it before you name an add-on: https://www.quicknode.c
 
 ## Rules
 
-- "Method not found" on a correct method name usually means that the add-on is off. Tell the user which one to enable.
-- Check if a main product already does the job. Asset history is in Indexed Data and SQL Explorer.
+- "Method not found" on a correct method name has two usual causes. The add-on is off on the endpoint, or the call went through MCP `call-rpc` or `qn rpc call`, which do not serve add-on methods. Use the user's own endpoint with the add-on enabled.
+- Check if a main product already does the job. Asset history is in Explorer API and SQL Explorer.
 - Some add-ons cost extra. Do not enable one without confirmation.
 - A risk score is one input. It is not legal or compliance advice.

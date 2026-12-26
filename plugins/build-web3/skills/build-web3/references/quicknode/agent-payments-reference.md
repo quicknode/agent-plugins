@@ -8,6 +8,7 @@ An agent with a wallet can pay for Quicknode access. No dashboard account is nee
 |---|---|
 | A few calls, simple setup | x402 pay-per-request, or MPP charge |
 | Many calls | x402 credit drawdown, or an MPP session |
+| SQL Explorer | x402 credit drawdown, or an MPP session. Pay-per-request does not work |
 | WebSocket or gRPC-Web | x402 credit drawdown |
 | Streams, Webhooks, own endpoints, or a long-lived key | Agent Subscriptions, which create a real account |
 | Look up other agents and their reputation | ERC-8004 Explorer |
@@ -31,6 +32,7 @@ The live specs hold the current prices, networks, tokens, and limits. Read them 
 ```bash
 qn wallet generate --vm evm --name payer
 qn rpc x402 drip --payment-wallet payer --payment-network base-sepolia
+# Wait until the USDC arrives
 qn rpc call eth_blockNumber --network ethereum-mainnet \
   --x402 --payment-wallet payer --payment-network base-sepolia \
   --payment-asset USDC --max-amount 1000
@@ -46,7 +48,7 @@ Full CLI and SDK flows: https://www.quicknode.com/docs/cli/micropayments.md and 
 - SQL and text-to-SQL over an MPP session reserve a larger amount before they run. A small channel gets a 402 even for a cheap query.
 - Close an MPP channel to get the unused deposit back. Save the channel state between runs.
 - Testnet use has a monthly cap for each wallet.
-- For Agent Subscriptions, a repeated email returns an error. Resume with the same email and password. Do not create a second account.
+- For Agent Subscriptions, a repeated email returns an error. Resume with the same email and password. Do not create a second account. Subscriptions use real funds. There is no testnet.
 
 ## Spending rules
 

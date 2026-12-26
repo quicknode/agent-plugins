@@ -33,5 +33,6 @@ The CID is in `pin.cid` of the response.
 
 - Use `ipfs://<CID>` in on-chain metadata, not a gateway URL. A gateway can change, a CID cannot.
 - Upload from a server. An API key in browser code is public.
-- `requestId` identifies the pin in the API. The CID identifies the content. Get, update, and delete use `requestId`.
+- `requestId` identifies the pin in the API. The CID identifies the content. Get, update, and delete use `requestId`. The upload response spells it `requestid`.
+- The API uploads one file at a time, and each file gets its own CID. A contract that uses `baseURI` + token ID needs one folder CID. Build the folder with an IPFS tool and pin its CID, or store a full URI for each token.
 - Deleting a pin can break live NFTs. Confirm with the user first.

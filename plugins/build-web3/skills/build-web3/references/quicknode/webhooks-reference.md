@@ -43,8 +43,9 @@ curl -X POST "https://api.quicknode.com/webhooks/rest/v1/webhooks/template/evmWa
 
 - Auth is the `x-api-key` header. `Authorization: Bearer` returns 401.
 - The URL goes in `destination_attributes.url`, not at the top level.
-- `templateArgs` keys change with the template. EVM and Bitcoin wallets use `wallets`. Solana wallets use `accounts`. Contract events use `contracts` and `eventHashes`. The ABI filter uses `contracts` and `abi`, and `abi` is a JSON string.
+- `templateArgs` keys change with the template. EVM and Bitcoin wallets use `wallets`. Solana wallets use `accounts`. Contract events use `contracts` and `eventHashes`. The ABI filter uses `abi` (a JSON string) with inline `contracts`, but `abiJson` with `contractsListName`.
 - For a list that changes often, store it in [Key-Value Store](kv-reference.md) and pass the list name (for example `walletsListName`).
-- Decompress the body before you check the signature. The signed text is `nonce + timestamp + payload`.
+- Check the signature on the raw body text after decompression. The signed text is `nonce + timestamp + payload`. Do not parse the JSON and write it again, because the signature will not match. Some frameworks, such as Express, already decompress the body. Do not do it twice.
+- Cost follows delivered payloads. If you give `eventHashes` without `contracts`, the filter is not limited to a contract. A common event, such as Transfer, can then fire on almost every block.
 
 Creating a webhook changes the account. Confirm with the user first.

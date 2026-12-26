@@ -2,7 +2,7 @@
 
 ## Manual install (recommended for now)
 
-Edit `~/.codeium/windsurf/mcp_config.json` and add:
+In Cascade's MCP menu, choose **Open MCP config file**. In current versions the file is `~/.config/devin/mcp_config.json`. Older versions use `~/.codeium/windsurf/mcp_config.json`. Add:
 
 ```json
 {
@@ -27,7 +27,7 @@ On first connection, Windsurf performs OAuth 2.1 + Dynamic Client Registration a
 windsurf://windsurf-mcp-registry?serverName=quicknode-mcp
 ```
 
-> Requires the Quicknode MCP server to be listed in Windsurf's MCP registry first. Until then, use the manual config below.
+> Requires the Quicknode MCP server to be listed in Windsurf's MCP registry first. Until then, use the manual config above.
 <!-- END: generated-deeplink -->
 
 ## What you get

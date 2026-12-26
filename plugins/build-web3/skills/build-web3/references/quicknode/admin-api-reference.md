@@ -28,10 +28,11 @@ curl "https://api.quicknode.com/v0/endpoints?limit=20" \
 
 ## Easy to get wrong
 
-- Read the operation page before you write a body. Field names are not consistent between operations. For example, a new endpoint takes `chain` and `network`, not a name.
-- Responses put the result under `data`.
-- `chain` and `network` use the slugs from `GET /v0/chains`, for example `eth` and `mainnet`. RPC tools, Streams, and SQL use other names, such as `ethereum-mainnet`.
-- A key with a team can see only that team's resources and resources with no team. A "missing" endpoint can be a scope problem.
+- Read the operation page before you write a body. Field names are not consistent between operations. For example, a request filter takes a list named `method`, and a method rate limit takes a list named `methods`.
+- Most responses put the result under `data`, but some deletes return `result` or an empty 204. `error` can be a string or an object. Check the HTTP status first.
+- Network names differ between products. This API uses the slugs from `GET /v0/chains`, for example `eth` and `mainnet`. Polygon is `matic` here and in SQL, `polygon` in RPC tools, and `polygon-mainnet` in Streams and Webhooks. Get the name from the product that you call.
+- A key with a team sees only that team's resources and resources with no team. A "missing" endpoint can be a scope problem. Metrics, usage, and logs are not scoped. That key can read them for every endpoint.
+- Some updates replace a full list, such as the endpoints of a team or the blocked methods. Read the list, change it, then send all of it.
 - The limit is shared with the Streams, Webhooks, Key-Value Store, and SQL Explorer APIs. A tight loop in one tool can block another.
 - Endpoint responses contain URLs with tokens. Do not print or log them.
 

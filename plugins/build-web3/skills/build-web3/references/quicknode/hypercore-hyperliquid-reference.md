@@ -12,11 +12,12 @@ Hyperliquid has two parts. Choose the part first, because they use different API
 | Current prices, positions, or open orders | Info API (`POST /info`) |
 | Place or cancel orders | Exchange API (`/hypercore/...`) |
 | Live trades, orders, or books in a simple app | HyperCore WebSocket (`/hypercore/ws`) |
-| Lowest latency, or detailed order books | HyperCore gRPC |
+| Low latency, or detailed order books | HyperCore gRPC |
+| Data before a block executes, for professional trading | Hypersonic: https://www.quicknode.com/docs/hyperliquid/hypersonic.md |
 | Fill a gap in recent blocks | HyperCore JSON-RPC (`/hypercore`) |
 | History, rankings, and reports | [SQL Explorer](sql-explorer.md) |
 | Managed delivery to a database or webhook | [Streams](streams-reference.md) |
-| Contracts, recent state | HyperEVM `/evm` |
+| Contracts, latest state | HyperEVM `/evm` |
 | Contracts, old state, traces, or subscriptions | HyperEVM `/nanoreth` |
 
 A common live design is: read a snapshot from the Info API, keep it current with a stream, and read missed blocks with JSON-RPC after a reconnect.
@@ -42,11 +43,14 @@ curl -X POST "$QUICKNODE_RPC_URL/info" \
 
 ## Easy to get wrong
 
+- **`/evm` returns wrong history without an error.** If you ask for a balance or `eth_call` at an old block, it returns the latest state. Use `/nanoreth` for history.
 - Quicknode's Exchange API is not a proxy of the native Hyperliquid `/exchange` API. Request formats differ. Do not mix examples.
-- The Exchange API adds a builder fee to orders. Tell the user before the first trade.
+- The Exchange API adds a builder fee to orders. Tell the user before the first trade. They must approve the fee first. To check, read `canTradePerps` and `canTradeSpot` from the approval route. `approved: true` is not enough.
 - Trading has two steps. Build returns a hash, the user's wallet signs it, and Send submits it. Keys never leave the wallet. Use `preflight` to check an order first.
 - Filter format differs. WebSocket uses `"coin": ["BTC"]`. gRPC uses `"coin": {"values": ["BTC"]}`.
-- Perpetual and spot balances come from two Info types: `clearinghouseState` and `spotClearinghouseState`.
+- Balances depend on the account mode. A standard account has perpetual balances in `clearinghouseState` and spot balances in `spotClearinghouseState`. A unified or portfolio margin account has all balances in the spot state. Do not add the two there.
+- The trades stream sends two fills for each trade, one for each side, with the same `tid`. Count one side, or the volume doubles.
+- Market names differ: `BTC` is a perpetual, `@107` is a spot pair, and HIP-3 markets have a prefix, such as `xyz:HOOD`.
 - Prices and sizes are strings. Keep them as strings or decimals.
 - A calm market still produces many blocks each second. Filter on the server side.
 

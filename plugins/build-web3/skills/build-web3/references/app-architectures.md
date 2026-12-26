@@ -40,5 +40,5 @@ Use this reference to turn a rough Web3 idea into a concrete build shape before 
 ## AI agent with paid access
 
 - Needs a budget, payment rail, provider access, and strict confirmation rules.
-- Use pay-per-request access for short-lived stateless calls.
+- Use pay-per-request for a few calls, and prepaid credits or a session for many. See [Agent Payments](quicknode/agent-payments-reference.md).
 - Use account/API-key provisioning only when the agent needs persistent infrastructure such as endpoints, webhooks, streams, or stored data.

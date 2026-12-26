@@ -22,6 +22,7 @@ For Claude Code, add this marketplace and install the `build-web3` plugin:
 
 ```
 /plugin marketplace add quicknode/agent-plugins
+/plugin install build-web3@quicknode-agent-plugins
 ```
 
 For Codex, see the [Codex install guide](https://github.com/quicknode/agent-plugins/blob/main/docs/install/codex.md). Codex discovers this

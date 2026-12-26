@@ -10,7 +10,8 @@ Use this file to match an app need to a product. Then open the product reference
 | Tell my server when this wallet or contract does something. | Webhooks | [webhooks](quicknode/webhooks-reference.md) |
 | Filter, transform, and store a flow of chain data. Backfill it. | Streams | [streams](quicknode/streams-reference.md) |
 | What happened over time? Who are the top wallets? | SQL Explorer | [sql-explorer](quicknode/sql-explorer.md) |
-| What did this account send and receive? | Indexed Data (Asset Transfers) | https://www.quicknode.com/docs/indexed-data.md |
+| What did this EVM account send and receive? | Explorer API (`qn_getAssetTransfers`), part of Indexed Data | https://www.quicknode.com/docs/indexed-data/datasets/asset-transfers.md |
+| What tokens or NFTs does this wallet hold now? | Solana: DAS API. EVM: RPC for known contracts, or the GoldRush add-on for a full list | [solana](quicknode/solana-reference.md), [addons](addons.md) |
 | Remember a watchlist or a value between events. | Key-Value Store | [kv](quicknode/kv-reference.md) |
 | Swap tokens at a good price. | Swap API | [swap](quicknode/swap-api-reference.md) |
 | Store NFT media and metadata. | IPFS | [ipfs](quicknode/ipfs-reference.md) |
@@ -21,14 +22,15 @@ Use this file to match an app need to a product. Then open the product reference
 | Use Quicknode from an assistant, a terminal, or code. | MCP, CLI, SDK | [tools](quicknode/tools-reference.md) |
 | Let an agent pay with a wallet, with no account. | x402, MPP, Agent Subscriptions | [agent-payments](quicknode/agent-payments-reference.md) |
 | Find on-chain agents and their reputation. | ERC-8004 Explorer | [agent-payments](quicknode/agent-payments-reference.md) |
+| Earn yield on USDC without giving up custody. | Earn | https://www.quicknode.com/docs/earn.md |
 | Extra features on one endpoint. | Add-ons | [addons](addons.md) |
 
 ## Common combinations
 
-- **Wallet tracker with alerts:** Indexed Data or SQL Explorer for history, Webhooks for new events, Key-Value Store for the watchlist.
+- **Wallet tracker with alerts:** Explorer API or SQL Explorer for history, Webhooks for new events, Key-Value Store for the watchlist.
 - **Analytics dashboard:** SQL Explorer for history, Streams to a database for data that must stay fresh.
 - **Trading bot:** a live stream for signals, Swap API or an exchange API for orders, RPC to simulate and confirm.
-- **NFT launch:** IPFS for metadata, RPC for the mint, DAS API (Solana) or Indexed Data (EVM) for ownership views.
+- **NFT launch:** IPFS for metadata, RPC for the mint. For ownership, use the DAS API on Solana, and read the contract over RPC on EVM. Indexed Data gives transfer history, not current owners.
 - **Autonomous agent:** x402 or MPP for single calls. Agent Subscriptions when it needs Streams, Webhooks, or its own endpoints.
 
 ## Rules of thumb
@@ -36,7 +38,7 @@ Use this file to match an app need to a product. Then open the product reference
 - Start with one product. Most apps need only RPC on the first day.
 - If the code loops over blocks, the design needs an index or a push product.
 - If the code polls for new events on a server, use Webhooks or Streams.
-- Streams and Webhooks deliver confirmed data only. Pending transactions need [RPC over WebSocket](quicknode/rpc-reference.md#websocket-patterns).
+- Streams and Webhooks deliver mined blocks only. Pending transactions need [RPC over WebSocket](quicknode/rpc-reference.md#websocket-patterns).
 
 ## Products that people operate
 
