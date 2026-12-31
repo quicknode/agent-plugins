@@ -126,6 +126,13 @@ Repo: https://github.com/quiknode-labs/qn-guide-examples. Build the starter firs
 - **Read its README first.** Some apps are marked "Retired" or "Legacy" and do not run. Third-party APIs also change.
 - Tell the user what it needs: paid product, database, API keys, or mainnet funds. The starter needs only an RPC URL.
 
+## AI Cookbook
+
+The [AI Cookbook](https://www.quicknode.com/ai-cookbook.md) has tested prompts that build a small working tool with the `qn` CLI or the Quicknode MCP, such as a rate alert, a wallet inbox, a token feed, or a wallet report. Check it when the user wants a dashboard, feed, alert, or report on their own account.
+
+- Use a matching recipe as the plan: its product choice, its edge cases, and its test steps. Change the wallet, network, and thresholds to fit the request.
+- Read the "Creates / uses" line first. Some recipes create an active Stream or Webhook, so the cost and confirmation rules in `SKILL.md` still apply.
+
 ## Nothing matches
 
 Search https://www.quicknode.com/guides/llms.txt and https://www.quicknode.com/sample-app-library/llms.txt.

@@ -85,3 +85,4 @@ These rules apply to every file in this skill.
 - Docs: https://www.quicknode.com/docs/llms.txt
 - Guides: https://www.quicknode.com/guides/llms.txt
 - Sample apps: https://www.quicknode.com/sample-app-library/llms.txt
+- AI Cookbook: https://www.quicknode.com/ai-cookbook.md (tested agent prompts for dashboards, live feeds, alerts, and reports)
