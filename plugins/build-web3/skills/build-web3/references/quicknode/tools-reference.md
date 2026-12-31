@@ -38,7 +38,7 @@ Run `qn agent context` first. It needs no login. It prints the guide for the ins
 
 - Output is JSON when it goes to a pipe. Pass `-o json` in scripts to be sure.
 - Create and activate commands run at once and can cost money. Get approval first. Deletes need `--yes` when there is no terminal.
-- "unauthorized" can also mean that the plan does not include the feature, for example `qn usage streams` and `qn usage webhooks`. Run it again with `--verbose` to see the reason.
+- "unauthorized" can also mean that the plan does not include the feature. Run it again with `--verbose` to see the reason.
 - Many reads return secrets: `qn endpoint list`, `show`, and `urls`, the SDK `getEndpoints`, and the MCP tools for endpoints, Streams, and Webhooks. A create call returns the signing token. Select only the fields that you need. Do not put full output in chat or logs.
 - `qn sql query` costs credits on each run.
 - If `qn sql schema` or MCP `get-sql-schema` fails, read the schema page in the docs. See [sql-explorer.md](sql-explorer.md).

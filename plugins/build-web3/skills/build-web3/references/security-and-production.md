@@ -22,7 +22,7 @@ Most managed providers support some combination of these controls. Layer them; n
 - **Method restrictions**: disable methods the app never calls, especially expensive ones (large log scans, trace/debug methods, batch state reads).
 - **Rate limits**: cap the expensive methods you do need. For public apps, limit per client IP. With an endpoint-wide cap, one abuser can use the whole limit and block your users.
 
-Default recipe for a public dApp endpoint: referrer allowlist + method restrictions + a rate limit per client IP, and JWT when a backend exists. On Quicknode, most of these need a paid plan. On a free plan, use a server proxy instead.
+Default recipe for a public dApp endpoint: referrer allowlist + method restrictions + a rate limit per client IP, and JWT when a backend exists. Some controls depend on the plan. If the plan does not include them, use a server proxy instead.
 
 ## Environment and key hygiene
 

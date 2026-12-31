@@ -61,7 +61,7 @@ Resources: [HIP-4 on Hyperliquid](https://www.quicknode.com/guides/hyperliquid/t
 
 **Quicknode:** [Explorer API](https://www.quicknode.com/docs/indexed-data/datasets/asset-transfers.md) or [SQL Explorer](quicknode/sql-explorer.md) for history, [Webhooks](quicknode/webhooks-reference.md) for new events, and [Key-Value Store](quicknode/kv-reference.md) for the watchlist.
 
-Resources: [EVM transfer history](https://www.quicknode.com/guides/ethereum-development/transactions/get-wallet-transfer-history-with-explorer-api) (paid plan), [Telegram alerts with Streams](https://www.quicknode.com/guides/quicknode-products/streams/how-to-use-streams-for-telegram-alerts), [live watchlist](https://www.quicknode.com/guides/quicknode-products/webhooks/build-a-live-wallet-watchlist), [HYPE whale alerts to Telegram](https://www.quicknode.com/guides/hyperliquid/real-time-hyperliquid-whale-alert-bot) (Streams).
+Resources: [EVM transfer history](https://www.quicknode.com/guides/ethereum-development/transactions/get-wallet-transfer-history-with-explorer-api), [Telegram alerts with Streams](https://www.quicknode.com/guides/quicknode-products/streams/how-to-use-streams-for-telegram-alerts), [live watchlist](https://www.quicknode.com/guides/quicknode-products/webhooks/build-a-live-wallet-watchlist), [HYPE whale alerts to Telegram](https://www.quicknode.com/guides/hyperliquid/real-time-hyperliquid-whale-alert-bot) (Streams).
 
 ## DeFi position or liquidation monitor
 
@@ -108,7 +108,7 @@ Resources: agent pays: [x402 guide](https://www.quicknode.com/guides/agentic-pay
 
 **Quicknode:** [SQL Explorer](quicknode/sql-explorer.md) for history. Add [Streams](quicknode/streams-reference.md) to your own database when the data must stay fresh.
 
-Resources: [Hyperliquid digest bot](https://www.quicknode.com/guides/quicknode-products/sql-explorer/build-a-hyperliquid-intelligence-bot) (paid plan), [Bitcoin wallet report](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/bitcoin-transaction-report-generator) (paid Blockbook).
+Resources: [Hyperliquid digest bot](https://www.quicknode.com/guides/quicknode-products/sql-explorer/build-a-hyperliquid-intelligence-bot), [Bitcoin wallet report](https://github.com/quiknode-labs/qn-guide-examples/tree/main/sample-dapps/bitcoin-transaction-report-generator) (Blockbook).
 
 ## Token launch or NFT mint
 
