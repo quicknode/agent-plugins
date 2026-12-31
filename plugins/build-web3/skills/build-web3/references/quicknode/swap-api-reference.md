@@ -12,7 +12,7 @@ Get a quote, build a swap, and let the user sign it. "Swap API" covers several p
 | Optimism | Velodrome |
 | Hyperliquid | Exchange API: [Hyperliquid](hypercore-hyperliquid-reference.md) |
 
-Current providers and chains: https://www.quicknode.com/swap-api. The user must enable a provider first. Each provider has its own request format. If no Quicknode page covers it, use the provider's own API docs, and say which fields you could not check.
+Current providers and chains: https://www.quicknode.com/swap-api. The user must enable a provider first. Each provider has its own request format. Quicknode pages for Aerodrome, Velodrome, and OpenOcean do not cover every step, such as building the transaction. Use the provider's own docs there, and say which fields you could not check.
 
 ## The flow
 
@@ -32,4 +32,4 @@ Current providers and chains: https://www.quicknode.com/swap-api. The user must 
 - The old public Jupiter endpoint from Quicknode is closed. A private endpoint is needed.
 - Priority fees matter on Solana when the network is busy. See [Solana](solana-reference.md).
 
-Never submit a swap without explicit confirmation of the tokens, amount, and minimum received.
+Show the tokens, amount, and minimum received before a swap. For a bot, stay inside the limits that the user agreed to.

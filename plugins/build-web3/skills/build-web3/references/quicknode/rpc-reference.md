@@ -29,9 +29,9 @@ With MCP connected, use `list-chains` to find a network and `call-rpc` for a one
 The dashboard gives a Base URL and an Auth token. Send the token in a header, so it stays out of URLs and logs.
 
 ```bash
-curl -X POST "$QUICKNODE_RPC_URL" \
+curl -X POST "$RPC_URL" \
   -H "Content-Type: application/json" \
-  -H "x-token: $QUICKNODE_RPC_TOKEN" \
+  -H "x-token: $RPC_TOKEN" \
   -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}'
 ```
 
@@ -41,6 +41,13 @@ Many libraries accept only a URL. Browsers often cannot send this header (CORS),
 
 - Use subscriptions for live UI and light listeners. Reconnect with backoff, then read the missed range over HTTP. A dropped socket does not replay events.
 - Pending transactions come only from RPC: `newPendingTransactions` over WebSocket, or `txpool_*` over HTTP. Many chains offer neither. Check the `eth_subscribe` page of the chain. Streams and Webhooks deliver mined blocks, and a mined block can still be reorged.
+
+## Sending EVM transactions
+
+- Resend the same signed transaction, or replace it with the **same nonce** and a higher fee. A new nonce can pay twice.
+- A timeout does not mean failure. Check the transaction hash before you retry.
+- With several workers, give out nonces from one place.
+- Choose finality for the value at risk. An L2 receipt comes fast, but only the `safe` and `finalized` block tags show progress on L1.
 
 ## Easy to get wrong
 

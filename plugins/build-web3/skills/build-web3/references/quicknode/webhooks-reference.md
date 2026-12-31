@@ -10,14 +10,14 @@ Quicknode sends an HTTP request to your server when an on-chain event matches a 
 | Custom filter code, backfill, storage, or a database destination | [Streams](streams-reference.md) |
 | Live updates in a browser | [RPC WebSocket](rpc-reference.md#websocket-patterns), or your server pushes to the client |
 
-The receiver is part of the design. It must be public, answer fast, check the signature, and accept the same event twice. Put slow work in a queue.
+The receiver is part of the design. It must be public, answer fast, check the signature, and accept the same event twice. Put slow work in a queue. No public server? Use a tunnel for development, or use RPC WebSocket.
 
 ## Read first
 
 - Index: https://www.quicknode.com/docs/webhooks/llms.txt
 - Create from a template: https://www.quicknode.com/docs/webhooks/rest-api/webhooks/webhooks-rest-create-from-template.md
 - Exact fields for every template: https://api.quicknode.com/webhooks/rest/openapi.json
-- Verify signatures: https://www.quicknode.com/guides/quicknode-products/streams/validating-incoming-streams-webhook-messages
+- Verify signatures: https://www.quicknode.com/guides/quicknode-products/streams/validating-incoming-streams-webhook-messages.md
 
 With MCP connected, use `create-webhook` and `list-webhooks`. With the CLI, see `qn webhook create --help`.
 

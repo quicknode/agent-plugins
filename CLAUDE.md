@@ -11,7 +11,7 @@ A line stays only if it does one of these:
 - warns about a mistake that gives no clear error
 - links to the exact page, spec, or command that holds the facts
 
-Do not add method tables, parameter tables, schemas, response shapes, prices, plan limits, chain lists, or version numbers. Link to them. If the docs miss a fact, fix the docs.
+Do not add method tables, parameter tables, schemas, response shapes, prices, plan limits, chain lists, or version numbers. Link to them. One exception: say when a product does not work on a free account, because this changes the design. If the docs miss a fact, fix the docs.
 
 ## Product reference format
 

@@ -23,7 +23,6 @@
     "defaultPrompt": [
       "Help me plan a minimal Web3 app.",
       "Help me harden my Web3 app for mainnet.",
-      "List my Quicknode endpoints.",
       "What is the current block number on Base?"
     ],
     "brandColor": "#6CFF75"

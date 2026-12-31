@@ -40,6 +40,12 @@ For an MCP check, ask: `List my Quicknode endpoints.` Codex should guide you thr
 Quicknode OAuth flow on first use. A Quicknode account is only required for account and endpoint
 management; the skill itself works without one.
 
+## Update a GitHub install
+
+```bash
+codex plugin marketplace upgrade quicknode-agent-plugins
+```
+
 ## Update a local install
 
 After editing the plugin, install it again:

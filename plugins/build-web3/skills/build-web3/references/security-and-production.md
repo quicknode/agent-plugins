@@ -22,7 +22,7 @@ Most managed providers support some combination of these controls. Layer them; n
 - **Method restrictions**: disable methods the app never calls, especially expensive ones (large log scans, trace/debug methods, batch state reads).
 - **Rate limits**: cap the expensive methods you do need. For public apps, limit per client IP. With an endpoint-wide cap, one abuser can use the whole limit and block your users.
 
-Default recipe for a public dApp endpoint: referrer allowlist + method restrictions + per-method rate limits, and JWT when a backend exists.
+Default recipe for a public dApp endpoint: referrer allowlist + method restrictions + a rate limit per client IP, and JWT when a backend exists. On Quicknode, most of these need a paid plan. On a free plan, use a server proxy instead.
 
 ## Environment and key hygiene
 
@@ -44,6 +44,6 @@ Quicknode has all of the above per endpoint, plus blocked methods, block-range l
 
 A rule and its on/off option are separate. Add the rule first, turn on the option, then read both back. Enabled checks combine: a request must pass all of them.
 
-When the user has the Quicknode MCP connected, offer to apply the hardening recipe for them, but only change security or rate-limit configuration after explicit confirmation, and summarize exactly what will change first. Prefer viewer-scoped access for inspection; admin scope only when the user asks for changes.
+When the user has the Quicknode MCP connected, offer to apply the hardening recipe for them (MCP, plus the CLI for method and per-IP limits), but only change security or rate-limit configuration after explicit confirmation, and summarize exactly what will change first. Prefer viewer-scoped access for inspection; admin scope only when the user asks for changes.
 
 For setup steps and plan availability, read https://www.quicknode.com/guides/quicknode-products/endpoint-security/endpoint-security-best-practices.md. For API fields, use [admin-api-reference.md](quicknode/admin-api-reference.md).

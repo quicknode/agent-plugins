@@ -5,12 +5,12 @@ Default to minimal starters. A minimal starter has one working entry point, envi
 ## Generic conventions
 
 - Use `RPC_URL` for the primary HTTP RPC endpoint.
-- Use `WS_RPC_URL` only when the starter needs WebSocket subscriptions.
+- Use `WS_RPC_URL` only when the starter needs WebSocket subscriptions, and `RPC_TOKEN` only when the token goes in a header.
 - If the user has a Base URL and a separate token, send the token as an `x-token` header: viem `http(url, { fetchOptions: { headers } })`, Solana Kit `createSolanaRpc(url, { headers })`, web3.py `HTTPProvider(url, request_kwargs={"headers": headers})`.
 - With no provider yet, a public testnet RPC is enough for a first run.
 - Add `.env.example`; never include real secrets.
 - Keep generated code focused on the requested workflow.
-- Offer a full template only when the user asks for UI polish, tests, deployment, authentication, database setup, or multiple pages/services.
+- Build a full template only when the user asks for UI polish, tests, deployment, authentication, database setup, or multiple pages/services.
 - If the user has no RPC provider yet and does not want to sign up for one, offer Quicknode's x402 or MPP access: wallet-paid, keyless access with no dashboard account. See [agent-payments-reference.md](quicknode/agent-payments-reference.md). That's a different client setup (the `mppx`/x402 SDK instead of a plain HTTP `RPC_URL`), so confirm the user wants that path before building the starter around it.
 
 ## EVM TypeScript script
