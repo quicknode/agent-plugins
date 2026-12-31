@@ -98,7 +98,7 @@ if (manifest("server.json").description.length > 100)
 
 if (process.argv.includes("--links")) {
   // MCP server URLs answer only MCP requests.
-  const queue = [...urls].filter(([url]) => !url.startsWith("https://mcp.quicknode.com"));
+  const queue = [...urls].filter(([url]) => new URL(url).hostname !== "mcp.quicknode.com");
   const total = queue.length;
   let unverified = 0;
   const check = async ([url, name]) => {
