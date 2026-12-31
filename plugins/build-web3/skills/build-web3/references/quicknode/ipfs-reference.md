@@ -15,7 +15,7 @@ Use IPFS for NFT media and public files that must be verifiable. Use normal obje
 - Index: https://www.quicknode.com/docs/ipfs/llms.txt
 - Overview: https://www.quicknode.com/docs/ipfs.md
 - Exact request fields: https://www.quicknode.com/docs/openapi/ipfs.openapi.json
-- Plan limits: https://www.quicknode.com/pricing
+- Plan limits: https://www.quicknode.com/pricing.md
 
 ## Minimal example
 

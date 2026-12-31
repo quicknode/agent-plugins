@@ -46,6 +46,10 @@ curl -X POST "https://api.quicknode.com/webhooks/rest/v1/webhooks/template/evmWa
 - `templateArgs` keys change with the template. EVM and Bitcoin wallets use `wallets`. Solana wallets use `accounts`. Contract events use `contracts` and `eventHashes`. The ABI filter uses `abi` (a JSON string) with inline `contracts`, but `abiJson` with `contractsListName`.
 - For a list that changes often, store it in [Key-Value Store](kv-reference.md) and pass the list name (for example `walletsListName`).
 - Check the signature on the raw body text after decompression. The signed text is `nonce + timestamp + payload`. Do not parse the JSON and write it again, because the signature will not match. Some frameworks, such as Express, already decompress the body. Do not do it twice.
-- Cost follows delivered payloads. If you give `eventHashes` without `contracts`, the filter is not limited to a contract. A common event, such as Transfer, can then fire on almost every block.
+- **Filter again in the receiver.** An EVM payload holds the full receipts of the matching transactions, so it also has logs from other contracts and other events. Check the address and the topic of each log.
+- A Webhook sends only new events. Fill the past, and any gap, with `eth_getLogs`.
+- Cost follows delivered payloads, at most one for each block. If you give `eventHashes` without `contracts`, the filter is not limited to a contract. A common event, such as Transfer, can then fire on almost every block.
+
+Before you create one, list the existing webhooks. Two webhooks with the same filter both cost credits. The create response contains the security token. Do not print it in the chat. Tell the user that it exists and that an update call with `security_token` sets a new value.
 
 Creating a webhook changes the account. Confirm with the user first.

@@ -57,7 +57,7 @@ Resources: [HIP-4 on Hyperliquid](https://www.quicknode.com/guides/hyperliquid/t
 - Use an index for history, not a loop over blocks. Use a push product for new events.
 - Batch balance reads. One RPC call for each token does not scale.
 - Label exchanges and known contracts, or the alerts are noise.
-- No public URL for a webhook, such as a bot on a laptop? Subscribe to logs over RPC WebSocket. Polling every few seconds costs hundreds of thousands of calls each month.
+- No public URL for a webhook, such as a bot on a laptop? Subscribe to logs over RPC WebSocket with the wallets in the topic filter, or poll `eth_getLogs`. A subscription without the wallet filter pays for every transfer of the token. Compare both in [the cost rules](cost-estimates.md).
 
 **Quicknode:** [Explorer API](https://www.quicknode.com/docs/indexed-data/datasets/asset-transfers.md) or [SQL Explorer](quicknode/sql-explorer.md) for history, [Webhooks](quicknode/webhooks-reference.md) for new events, and [Key-Value Store](quicknode/kv-reference.md) for the watchlist.
 
@@ -75,11 +75,12 @@ Resources: [Aave V3 borrower health](https://www.quicknode.com/guides/quicknode-
 ## Indexer or data pipeline
 
 - Decide first if you need your own database. If the questions are totals and history, an existing index can answer them.
-- Plan the backfill and the live feed as one pipeline, so there is no gap or overlap between them.
+- Plan the backfill and the live feed together, so there is no gap between them. They can use different products.
+- Compare costs before you choose. Rare events and frequent events have opposite answers. See [the cost rules](cost-estimates.md).
 - Write rows with a stable key, such as transaction hash and log index. Then a repeated delivery or a reorg cannot create duplicates.
 - Start with one contract or event. Check the volume before you widen the filter.
 
-**Quicknode:** [Streams](quicknode/streams-reference.md) backfills and then continues live, and it can write to PostgreSQL directly. The database must accept the connection. If it cannot, deliver to your own webhook receiver. [SQL Explorer](quicknode/sql-explorer.md) can replace the pipeline when it already has the data.
+**Quicknode:** for rare events, `eth_getLogs` over [RPC](quicknode/rpc-reference.md) for the past and [Webhooks](quicknode/webhooks-reference.md) for new events. For events in most blocks, [Streams](quicknode/streams-reference.md) does both, and it can write to PostgreSQL directly if the database accepts the connection. [SQL Explorer](quicknode/sql-explorer.md) can replace the pipeline when it already has the data.
 
 Resources: [backfill ERC-20 transfers with Streams](https://www.quicknode.com/guides/quicknode-products/streams/backfill-evm-data-with-streams), [PostgreSQL destination](https://www.quicknode.com/docs/streams/destinations/postgresql.md).
 

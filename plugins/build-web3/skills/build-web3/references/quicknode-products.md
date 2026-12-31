@@ -1,6 +1,6 @@
 # Quicknode Products
 
-Use this file to match an app need to a product. Then open the product reference. Prices and limits are not listed here, because they change. Read them at https://www.quicknode.com/pricing and in the linked docs.
+Use this file to match an app need to a product. Then open the product reference. Prices and limits are not listed here, because they change. Read them at https://www.quicknode.com/pricing.md and in the linked docs.
 
 ## Pick by question
 
@@ -45,6 +45,10 @@ Use this file to match an app need to a product. Then open the product reference
 Some products do not work on a free account. At the time of writing, these need a paid plan: SQL Explorer, Swap API, Explorer API, Admin API, Solana gRPC, and HyperCore gRPC, WebSocket, and JSON-RPC. Solana gRPC needs a higher plan than the others. Check the pricing page, and tell the user before you design around one of them.
 
 Without an account, a wallet can pay for RPC and SQL Explorer. See [agent-payments](quicknode/agent-payments-reference.md).
+
+## Cost
+
+Each product counts a different thing, and the wrong one can cost thousands of times more. Read [cost-estimates.md](cost-estimates.md) before you recommend one for a backfill or a job that always runs.
 
 ## Env names
 

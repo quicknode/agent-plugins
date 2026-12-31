@@ -76,7 +76,7 @@ for (const file of markdown) {
     else if (!urls.has(clean)) urls.set(clean, name);
   }
 
-  if (file.startsWith(productDir) && Buffer.byteLength(text) > MAX_BYTES)
+  if (dirname(file) === productDir && Buffer.byteLength(text) > MAX_BYTES)
     errors.push(`${name}: over ${MAX_BYTES} bytes. Move facts to the docs.`);
 }
 

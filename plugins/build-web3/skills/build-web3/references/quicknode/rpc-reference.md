@@ -54,5 +54,5 @@ Many libraries accept only a URL. Browsers often cannot send this header (CORS),
 - An RPC token and an API key are different. Endpoints use `x-token`. The REST APIs at `api.quicknode.com` use `x-api-key`.
 - `eth_getLogs` has a block range limit that depends on the plan and the chain. Split long ranges. For large history, use indexed data.
 - Methods that start with `qn_`, and debug or trace methods, are not on every chain or plan. Check the method page.
-- Batch and `Promise.all` calls still count per request for limits and billing.
+- Batch and `Promise.all` calls still count per request for limits and billing. Each WebSocket message is also billed like a call, so filter by address and topic.
 - Old state needs an archive node. Check the pruning policy of the chain first.

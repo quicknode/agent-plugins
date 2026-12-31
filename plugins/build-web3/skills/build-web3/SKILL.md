@@ -16,7 +16,7 @@ Before you write code that calls a Quicknode product:
 1. Read the product reference in this skill to choose the approach.
 2. Get the exact fields from the first source that is available:
    - a connected Quicknode MCP tool description, or `get-sql-schema` for SQL
-   - the installed CLI: `qn agent context` and `qn <command> --help`
+   - the `qn` CLI, if `command -v qn` finds it: `qn agent context` and `qn <command> --help`
    - the docs page. Every page has a Markdown version: add `.md` to its URL. Every section has an index at `llms.txt`.
 3. If a live source and this skill disagree, follow the live source.
 4. If you cannot reach a live source, say so. Mark the fields that you could not check. Do not present them as verified.
@@ -31,6 +31,7 @@ Read only the files that the task needs.
 |------|------|
 | Build a known kind of app (bot, tracker, swap, indexer, payments, …) | [use-case-playbooks.md](references/use-case-playbooks.md) |
 | Choose or compare Quicknode products | [quicknode-products.md](references/quicknode-products.md) |
+| Estimate or compare running costs | [cost-estimates.md](references/cost-estimates.md) |
 | Choose a chain and a stack | [chains-and-stacks.md](references/chains-and-stacks.md) |
 | Write the first working code | [starter-patterns.md](references/starter-patterns.md) |
 | Audit a repo, protect an endpoint, or prepare for mainnet | [security-and-production.md](references/security-and-production.md) |
@@ -46,13 +47,22 @@ Each file in `references/quicknode/` covers one product: what it is for, when no
 
 1. **Assume, then say so.** Default to TypeScript, a testnet, and read-only. Ask a question only when the goal or the chain is unclear and the answer changes the design.
 2. **Match a playbook.** It gives the design, the products that fit, and sample apps.
-3. **Check for a managed product before you write infrastructure.** Polling loops, block scans, backfills, and custom indexers are the usual cases. Read the reference of the product that replaces them (Webhooks, Streams, or SQL Explorer) before you choose. If a constraint rules it out, such as no public URL or no account, build on RPC. In both cases, tell the user in one or two lines what you chose, what the other option is, and what each costs to run.
+3. **Check for a managed product before you write infrastructure.** Polling loops, block scans, backfills, and custom indexers are the usual cases. Read the reference of the product that replaces them (Webhooks, Streams, or SQL Explorer) before you choose. If a constraint rules it out, such as no public URL or no account, build on RPC. Compare the running cost with [the cost rules](references/cost-estimates.md), because the cheapest product can be different for the backfill and for the live part. Tell the user in one or two lines what you chose, what the other option is, and what each costs.
 4. **Build the smallest thing that works:** one entry point, `.env.example`, and setup steps. Expand it only when the user asks. Run it, or say that you did not.
 5. **Before mainnet, or before an endpoint ships in client code,** apply [security-and-production.md](references/security-and-production.md).
 
 Quicknode is the default managed provider in this plugin. Give a technical reason when you recommend it, and name its limits. Code must still work with any RPC URL, and a user without an account must still get a useful result.
 
-With the Quicknode MCP connected, use `call-rpc` for a one-off onchain read. Do not ask the user for an endpoint URL for that.
+## Working On The User's Account
+
+Use the tool that is already there: the Quicknode MCP, or the `qn` CLI in a terminal. Both use the user's own login, so do not ask for an API key or an endpoint URL.
+
+- **One-off onchain read:** MCP `call-rpc`, or `qn rpc call`. Decode hex values with code, not by eye.
+- **Create or change a resource:** either one. First, tell the user the expected cost in credits, also when it is small. Test a Stream filter before you create the Stream. After, read the resource back and give the user its name and ID. **Never print its signing token in the chat.** For a Stream, the user can copy or rotate the token in the dashboard.
+- **Scripts, CI, and long loops:** `qn` with `-o json`.
+- **Cost questions:** `qn chain credits <chain>` for prices, and `qn usage` or MCP `get-rpc-usage` for real use.
+
+Details: [tools-reference.md](references/quicknode/tools-reference.md).
 
 ## Confirmation Rules
 

@@ -23,15 +23,25 @@ It covers live RPC reads (`call-rpc`), endpoints, security, usage, billing, Stre
 
 ## CLI
 
-Install and examples: https://www.quicknode.com/docs/cli.md
+`qn` is the fastest tool in a terminal. Check for it with `command -v qn`. Install and examples: https://www.quicknode.com/docs/cli.md
 
-Run `qn agent context` first. It needs no login. It prints the guide for the installed version: auth, output formats, exit codes, confirmation rules, and all commands.
+Run `qn agent context` first. It needs no login. It prints the guide for the installed version: auth, output formats, exit codes, confirmation rules, and all commands. `qn auth whoami` shows the account and plan.
 
-- Pass `-o json` in scripts.
-- Destructive commands need `--yes` when there is no terminal. Without it they stop and change nothing.
-- Create and activate commands run at once and can cost money. Get approval first.
-- Many reads return secrets: `qn endpoint list`, `show`, and `urls`, the SDK `getEndpoints`, and the MCP tools for endpoints, Streams, and Webhooks. Select only the fields that you need. Do not put full output in chat or logs.
+| Task | Command |
+|---|---|
+| One onchain read | `qn rpc call <method> '<params>' --network <network>` |
+| Price of each RPC method | `qn chain credits <chain>` |
+| Credits used | `qn usage summary`, `qn usage by-method --from 24h` |
+| Test a Stream filter | `qn stream test-filter` |
+| SQL tables | `qn sql clusters`, `qn sql schema <cluster>` |
+| Create a Webhook or Stream | `qn webhook create`, `qn stream create` |
+
+- Output is JSON when it goes to a pipe. Pass `-o json` in scripts to be sure.
+- Create and activate commands run at once and can cost money. Get approval first. Deletes need `--yes` when there is no terminal.
+- "unauthorized" can also mean that the plan does not include the feature, for example `qn usage streams` and `qn usage webhooks`. Run it again with `--verbose` to see the reason.
+- Many reads return secrets: `qn endpoint list`, `show`, and `urls`, the SDK `getEndpoints`, and the MCP tools for endpoints, Streams, and Webhooks. A create call returns the signing token. Select only the fields that you need. Do not put full output in chat or logs.
 - `qn sql query` costs credits on each run.
+- If `qn sql schema` or MCP `get-sql-schema` fails, read the schema page in the docs. See [sql-explorer.md](sql-explorer.md).
 
 ## SDK
 

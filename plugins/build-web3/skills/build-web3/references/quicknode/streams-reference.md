@@ -18,7 +18,7 @@ A managed pipeline that pushes blockchain data to your destination, in block ord
 | Ad hoc questions about the past | [SQL Explorer](sql-explorer.md) |
 | Pending transactions | [RPC WebSocket](rpc-reference.md#websocket-patterns) |
 
-Cost follows the blocks processed, not the data delivered. A strict filter does not make a Stream cheaper. Estimate the cost before a long backfill. Webhooks are the opposite: cost follows the payloads delivered, so they usually cost less for rare events.
+Cost follows the blocks processed, not the data delivered. A strict filter does not make a Stream cheaper. For rare events, `eth_getLogs` plus Webhooks can cost thousands of times less. [Do the calculation first](../cost-estimates.md).
 
 ## Read first
 
