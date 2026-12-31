@@ -1,6 +1,6 @@
 {
   "name": "build-web3",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Build and improve Web3 apps with architecture guidance and optional Quicknode tools for live blockchain data and infrastructure management.",
   "author": {
     "name": "Quicknode",
@@ -23,7 +23,6 @@
     "defaultPrompt": [
       "Help me plan a minimal Web3 app.",
       "Help me harden my Web3 app for mainnet.",
-      "List my Quicknode endpoints.",
       "What is the current block number on Base?"
     ],
     "brandColor": "#6CFF75"

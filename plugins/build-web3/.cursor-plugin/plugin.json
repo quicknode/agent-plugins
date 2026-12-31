@@ -1,12 +1,13 @@
 {
   "name": "build-web3",
   "displayName": "Build Web3",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Build and improve Web3 apps with your agents, with optional Quicknode MCP integration for live blockchain data and managed infrastructure.",
   "author": {
     "name": "Quicknode",
     "email": "support@quicknode.com"
   },
   "license": "MIT",
+  "mcpServers": "./.mcp.json",
   "keywords": ["mcp", "blockchain", "rpc", "quicknode", "oauth", "infrastructure"]
 }

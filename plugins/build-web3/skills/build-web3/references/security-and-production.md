@@ -6,7 +6,7 @@ Use this reference before wiring a real endpoint into an app, and always before 
 
 The single highest-impact decision. An RPC URL with an embedded key is a credential.
 
-- **Server-side only (preferred):** keep the URL in a server env var. Browser code calls your own backend or framework API route, which proxies the few RPC calls the UI needs. Nothing secret ships to the client.
+- **Server-side only (preferred):** keep the URL in a server env var. Browser code calls your own backend or framework API route, which proxies the few RPC calls the UI needs. The proxy must allow only those methods and limit each client, because an open proxy is the same as a public URL. Do not use a public env prefix (`NEXT_PUBLIC_`, `VITE_`) for the URL: the build puts it in browser code.
 - **Client-visible:** wallet-driven dApps often call the chain directly from the browser, which means the endpoint URL ships in the JS bundle and anyone can extract and reuse it. This is workable only when the endpoint is hardened (below). Never reuse a client-visible endpoint for backend jobs.
 
 Anything bundled, deployed, or committed is public. Treat a leaked endpoint URL like a leaked API key: rotate it.
@@ -15,21 +15,21 @@ Anything bundled, deployed, or committed is public. Treat a leaked endpoint URL 
 
 Most managed providers support some combination of these controls. Layer them; none is sufficient alone.
 
-- **Referrer/origin allowlist** — only requests claiming to come from your domains are served. Cheap to enable and stops casual copy-paste abuse, but headers can be spoofed by non-browser clients; treat it as a deterrent, not authentication.
-- **Domain masking** — serve the endpoint from your own domain so the provider URL and key never appear in client code.
-- **JWT authentication** — requests must carry a token your backend signs. Strong protection when you have a backend that can issue short-lived tokens.
-- **IP allowlist** — for server-side consumers with stable egress IPs. Not applicable to browser traffic.
-- **Method restrictions** — disable methods the app never calls, especially expensive ones (large log scans, trace/debug methods, batch state reads).
-- **Per-method rate limits** — cap the expensive methods you do need, so a leaked URL has a bounded blast radius.
+- **Referrer/origin allowlist**: only requests claiming to come from your domains are served. Cheap to enable and stops casual copy-paste abuse, but headers can be spoofed by non-browser clients; treat it as a deterrent, not authentication.
+- **Domain masking**: serve the endpoint from your own domain. This is branding, not protection. The token is still in the request, and DNS shows the provider hostname.
+- **JWT authentication**: requests must carry a token your backend signs. Strong protection when you have a backend that can issue short-lived tokens.
+- **IP allowlist**: for server-side consumers with stable egress IPs. Not applicable to browser traffic.
+- **Method restrictions**: disable methods the app never calls, especially expensive ones (large log scans, trace/debug methods, batch state reads).
+- **Rate limits**: cap the expensive methods you do need. For public apps, limit per client IP. With an endpoint-wide cap, one abuser can use the whole limit and block your users.
 
-Default recipe for a public dApp endpoint: referrer allowlist + method restrictions + per-method rate limits, and JWT when a backend exists.
+Default recipe for a public dApp endpoint: referrer allowlist + method restrictions + a rate limit per client IP, and JWT when a backend exists. Some controls depend on the plan. If the plan does not include them, use a server proxy instead.
 
 ## Environment and key hygiene
 
-- Use separate endpoints (and keys) for development, staging, and production. A leaked dev URL then costs nothing.
+- Use separate endpoints (and keys) for development, staging, and production. You can then revoke a leaked dev URL without an outage in production. It still spends the account's credits, so give it low rate limits.
 - Keep secrets in `.env` files that are gitignored; ship `.env.example` with placeholders only.
 - Rotate endpoint URLs/keys on any suspected leak and on team departures.
-- Give automation the least privilege available — read-only or viewer-scoped credentials unless the task provisions resources.
+- Give automation the least privilege available: read-only or viewer-scoped credentials unless the task provisions resources.
 
 ## Production readiness
 
@@ -40,8 +40,10 @@ Default recipe for a public dApp endpoint: referrer allowlist + method restricti
 
 ## With Quicknode
 
-Quicknode exposes all of the above per endpoint: additional auth tokens, JWT, referrer allowlists, domain masking, IP allowlists, method restrictions, and per-method plus endpoint-level rate limits. They can be configured in the dashboard (endpoint Security tab), via the Admin API, or by this plugin's bundled MCP server (security rules, security options, and rate-limit tools).
+Quicknode has all of the above per endpoint, plus blocked methods, block-range limits, blocked IPs, and client certificates (mTLS). Some depend on the plan. Set them in the dashboard (endpoint **Settings**), with `qn endpoint security` and `qn endpoint rate-limit`, or with the Admin API. The MCP server covers tokens, JWT, referrers, IPs, domain masks, and rate limits. It cannot set method restrictions or per-IP limits, so use the CLI for those.
 
-When the user has the Quicknode MCP connected, offer to apply the hardening recipe for them — but only change security or rate-limit configuration after explicit confirmation, and summarize exactly what will change first. Prefer viewer-scoped access for inspection; admin scope only when the user asks for changes.
+A rule and its on/off option are separate. Add the rule first, turn on the option, then read both back. Enabled checks combine: a request must pass all of them.
 
-For current feature details and setup walkthroughs, use the official docs (https://www.quicknode.com/docs/) and the local Quicknode product references rather than restating perishable implementation details here.
+When the user has the Quicknode MCP connected, offer to apply the hardening recipe for them (MCP, plus the CLI for method and per-IP limits), but only change security or rate-limit configuration after explicit confirmation, and summarize exactly what will change first. Prefer viewer-scoped access for inspection; admin scope only when the user asks for changes.
+
+For setup steps and plan availability, read https://www.quicknode.com/guides/quicknode-products/endpoint-security/endpoint-security-best-practices.md. For API fields, use [admin-api-reference.md](quicknode/admin-api-reference.md).

@@ -10,19 +10,13 @@ In VS Code's Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`), search:
 
 The Quicknode MCP listing is ingested automatically from the [official MCP Registry](https://registry.modelcontextprotocol.io/). Click **Install**.
 
-## Via CLI
-
-```bash
-code --add-mcp '{"name":"quicknode","type":"http","url":"https://mcp.quicknode.com/mcp"}'
-```
-
 ## Manual install
 
-Edit your VS Code `mcp.json` (Command Palette → "MCP: Open User Configuration") and add:
+Add this to `.mcp.json` in the workspace root, or to `~/.copilot/mcp-config.json` for all workspaces:
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "quicknode": {
       "type": "http",
       "url": "https://mcp.quicknode.com/mcp"
@@ -31,9 +25,17 @@ Edit your VS Code `mcp.json` (Command Palette → "MCP: Open User Configuration"
 }
 ```
 
-VS Code uses `servers` (not `mcpServers`) and requires `"type": "http"` for remote MCP servers.
+Older VS Code setups use `.vscode/mcp.json` with a top-level `servers` key. VS Code plans to remove that format in February 2027.
 
 On first connection, VS Code performs OAuth 2.1 + Dynamic Client Registration against `https://mcp.quicknode.com/register` and opens the authorization page in your browser. No pre-shared credentials needed.
+
+## Add the skill
+
+The steps above install only the MCP server. Install the `build-web3` skill too:
+
+```bash
+npx skills add quicknode/agent-plugins --skill build-web3
+```
 
 ## What you get
 

@@ -1,172 +1,46 @@
-# Key-Value Store Reference (Beta)
+# Key-Value Store
 
-Quicknode KV Store is a serverless storage service for lists and key-value sets. It is primarily used from inside Streams filter functions via the `qnLib` helper library but is also accessible via REST API and the `qn kv` CLI commands.
+Small, shared storage that Streams filters, Webhooks, and your own code can all read. It holds single values and lists of strings.
 
-**Docs:** https://www.quicknode.com/docs/key-value-store
+## How to think about it
 
-## Access Methods
+Filters have no memory between blocks. Key-Value Store gives them memory, and lets you change behavior without a redeploy.
 
-| Method | When to Use |
-|--------|-------------|
-| `qnLib` (inside Streams) | Read/write KV from a Streams filter function |
-| REST API | Read/write KV from any external application |
-| CLI (`qn kv`) | Inspect and manage KV from the terminal |
+- **List:** a watchlist, allowlist, or blocklist. Your app updates it, and the filter checks it.
+- **Value:** a threshold, a contract ABI, or the last item seen.
 
-## qnLib — Stream Integration
+It is not an application database. Use a real database for user data, queries, or large records.
 
-`qnLib` is available inside Streams filter functions without any import. All calls are asynchronous and should be awaited from an `async function main(...)` filter.
+## Read first
 
-### List Operations
+- Index: https://www.quicknode.com/docs/key-value-store/llms.txt
+- Use inside filters (`qnLib`): https://www.quicknode.com/docs/streams/filters/key-value-store.md
+- Exact request fields: https://api.quicknode.com/kv/rest/openapi.json
 
-Manage ordered lists of string items (e.g., a watchlist of wallet addresses).
+With MCP connected, use the `kv` tools. With the CLI, see `qn kv --help`.
 
-```javascript
-// Create or overwrite a list
-await qnLib.qnUpsertList('my-watchlist', {
-  add_items: ['0xAddr1', '0xAddr2'],
-});
-
-// Add a single item
-await qnLib.qnAddListItem('my-watchlist', '0xAddr3');
-
-// Remove a single item
-await qnLib.qnRemoveListItem('my-watchlist', '0xAddr1');
-
-// Check membership (returns array of booleans, one per address)
-const results = await qnLib.qnContainsListItems('my-watchlist', ['0xAddr2', '0xAddr3']);
-// results → [true, true]
-
-// Delete the entire list
-await qnLib.qnDeleteList('my-watchlist');
-```
-
-### Set Operations
-
-Manage key-value pairs (string keys, string values).
+## Pattern: a live watchlist
 
 ```javascript
-// Create a key-value set entry
-await qnLib.qnAddSet('threshold', '500000');
-
-// Read a value by key
-const threshold = await qnLib.qnGetSet('threshold');
-// threshold → "500000"
-
-// Bulk create or update multiple pairs
-await qnLib.qnBulkSets({
-  add_sets: {
-    threshold: '500000',
-    alertEmail: 'ops@example.com',
-  },
-  delete_sets: [],
-});
-
-// List all set keys
-const setKeys = await qnLib.qnListAllSets();
-
-// Delete a single set entry
-await qnLib.qnDeleteSet('threshold');
+async function main(stream) {
+  const txs = stream.data.flat(); // transactions dataset
+  const senders = [...new Set(txs.map(tx => tx.from))];
+  const flags = await qnLib.qnContainsListItems('watchlist', senders); // booleans, same order
+  const watched = new Set(senders.filter((_, i) => flags[i]));
+  const hits = txs.filter(tx => watched.has(tx.from));
+  return hits.length ? hits : null;
+}
 ```
 
-## REST API
+Your app then adds an address with `PATCH /kv/rest/v1/lists/watchlist`, and the filter uses it on the next block.
 
-All REST requests use `https://api.quicknode.com/kv/rest/v1/` and authenticate via the `x-api-key` header.
+## Easy to get wrong
 
-### Read a value
-
-```typescript
-const response = await fetch(
-  'https://api.quicknode.com/kv/rest/v1/sets/threshold',
-  { headers: { 'x-api-key': process.env.QUICKNODE_API_KEY! } }
-);
-const { value } = await response.json();
-```
-
-### Write a value
-
-```typescript
-const response = await fetch('https://api.quicknode.com/kv/rest/v1/sets', {
-  method: 'POST',
-  headers: {
-    'x-api-key': process.env.QUICKNODE_API_KEY!,
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    key: 'threshold',
-    value: '750000',
-  }),
-});
-```
-
-### List all set keys
-
-```typescript
-const response = await fetch(
-  'https://api.quicknode.com/kv/rest/v1/sets',
-  { headers: { 'x-api-key': process.env.QUICKNODE_API_KEY! } }
-);
-const { keys } = await response.json();
-```
-
-### List operations
-
-```typescript
-// Create a list
-await fetch('https://api.quicknode.com/kv/rest/v1/lists', {
-  method: 'POST',
-  headers: {
-    'x-api-key': process.env.QUICKNODE_API_KEY!,
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    key: 'allowlist',
-    items: ['0xabc', '0xdef'],
-  }),
-});
-
-// Check one item from outside a Stream filter
-const response = await fetch(
-  'https://api.quicknode.com/kv/rest/v1/lists/allowlist/contains/0xabc',
-  { headers: { 'x-api-key': process.env.QUICKNODE_API_KEY! } }
-);
-const { contains } = await response.json();
-```
-
-## CLI — `qn kv`
-
-```bash
-# Get a value
-qn kv set get threshold
-
-# Set a value
-qn kv set put threshold 750000
-
-# List all set keys
-qn kv set ls
-
-# Delete a key
-qn kv set delete threshold
-
-# Manage lists
-qn kv list create allowlist 0xabc 0xdef
-qn kv list append allowlist 0x123
-qn kv list contains allowlist 0xabc
-qn kv list get allowlist
-qn kv list delete allowlist
-```
-
-## Limits
-
-| Limit | Value |
-|-------|-------|
-| Max value size | 64 KB |
-| Max list size | 10,000 items |
-| Max key length | 256 bytes |
-
-Limits are subject to change — check https://www.quicknode.com/docs/key-value-store for current values.
-
-## Documentation
-
-- **Key-Value Store Docs**: https://www.quicknode.com/docs/key-value-store
-- **Quicknode CLI**: https://www.quicknode.com/docs/cli
-- **Streams Integration**: https://www.quicknode.com/docs/streams
+- All `qnLib` calls are async. Declare `async function main` and use `await`. Without `await`, a result is an empty object, not an error.
+- A list name that does not exist gives no error. Every check returns `false`, so the filter matches nothing. Test with one item that you know is in the list.
+- A single value is called a "set" in the CLI (`qn kv set`) and MCP (`create-kv-set`). In filters, use the `Value` helpers.
+- Check many items with one `qnContainsListItems` call. Do not call `qnContainsListItem` in a loop.
+- Write helpers in a filter return `"OK"` even when nothing changed. Read the value back if it matters.
+- Key style differs. Filter helpers use `add_items` and `remove_items`. REST uses `addItems` and `removeItems`. The wrong style is ignored without an error.
+- REST responses put the payload under `data`.
+- Matching is exact text. Store EVM addresses in lowercase and compare in lowercase. Never change the case of Solana addresses.

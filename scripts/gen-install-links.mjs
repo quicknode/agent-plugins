@@ -74,7 +74,7 @@ replaceBlock(
 ${windsurfDeeplink}
 \`\`\`
 
-> Requires the Quicknode MCP server to be listed in Windsurf's MCP registry first. Until then, use the manual config below.`
+> Requires the Quicknode MCP server to be listed in Windsurf's MCP registry first. Until then, use the manual config above.`
 );
 
 console.log("\nDone.");
